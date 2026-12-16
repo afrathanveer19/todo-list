@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskly - Smart To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-icon">✦</span>
+            <span>taskly<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="header-right">
+            <span class="today-label" id="todayLabel"></span>
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+                ☾
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h1>Make today <span>count.</span></h1>
+                <p class="welcome-text">
+                    Organize your thoughts, focus on your goals,
+                    and get things done.
+                </p>
+            </div>
+            <div class="welcome-art">✧</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card total-card">
+                <div class="stat-icon">▤</div>
+                <div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card completed-card">
+                <div class="stat-icon">✓</div>
+                <div>
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card pending-card">
+                <div class="stat-icon">◷</div>
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card progress-card">
+                <div class="stat-icon">↗</div>
+                <div>
+                    <p>Progress</p>
+                    <h2 id="progressValue">0%</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <div class="progress-heading">
+                <span>Your daily progress</span>
+                <span id="progressText">0 of 0 completed</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <div class="task-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STAY PRODUCTIVE</p>
+                        <h2>My Tasks <span class="task-count" id="taskCount">0</span></h2>
+                    </div>
+                </div>
+
+                <form id="taskForm" class="task-form">
+                    <div class="form-title">
+                        <span>✦</span>
+                        <h3>Add a new task</h3>
+                    </div>
+
+                    <label for="taskInput">Task name</label>
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What needs to be done?"
+                        maxlength="100"
+                        required
+                    >
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="priorityInput">Priority</label>
+                            <select id="priorityInput">
+                                <option value="Low">🟢 Low</option>
+                                <option value="Medium" selected>🟡 Medium</option>
+                                <option value="High">🔴 High</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="dateInput">Due date</label>
+                            <input type="date" id="dateInput">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="add-btn" id="submitBtn">
+                        <span>＋</span> Add Task
+                    </button>
+
+                    <button type="button" class="cancel-btn" id="cancelEdit" hidden>
+                        Cancel editing
+                    </button>
+                </form>
+
+                <div class="task-tips">
+                    <span>✧</span>
+                    <div>
+                        <strong>Small steps, big results!</strong>
+                        <p>Keep going. You're doing great.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="list-panel">
+                <div class="list-top">
+                    <h2>Task Overview</h2>
+                    <span class="live-dot">● LIVE</span>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput"
+                        placeholder="Search your tasks...">
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">
+                        All <span id="allCount">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="pending">
+                        Pending <span id="filterPending">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        Completed <span id="filterCompleted">0</span>
+                    </button>
+                </div>
+
+                <div class="task-list" id="taskList"></div>
+
+                <div class="footer-note">
+                    <span>🔒</span>
+                    Your tasks are saved automatically in your browser.
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with <span>♥</span> for a more productive you.</p>
+        <p>© 2026 Taskly</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
